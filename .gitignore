@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.env
+math1-kb.md
+data/
