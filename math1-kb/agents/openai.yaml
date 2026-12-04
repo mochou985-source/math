@@ -1,0 +1,4 @@
+interface:
+  display_name: "数学一知识库"
+  short_description: "按需检索考研数学一真题与模拟题，并应用考点、排版和批改标准"
+  default_prompt: "用 $math1-kb 查找指定的数一题目并按考场标准讲解。"
