@@ -1,28 +1,26 @@
 # 数学一知识库 Skill
 
-一个用于考研数学一讲题、选题、排版和批改的 [Agent Skill](https://agentskills.io/specification)。可以独立使用，也能从你自己的 Markdown 题库按需取题，不把整库装进上下文。
+用于考研数学一讲题、选题、排版和批改的 [Agent Skill](https://agentskills.io/specification)。题库压缩内置，只按需读取，不把全库塞进上下文。无需再单独下载 Markdown。
 
-## 在 Codex 中使用
+## 安装与使用
 
-可让 Codex 执行：`$skill-installer install https://github.com/mochou985-source/math/tree/main/math1-kb`。如果你的环境没有安装器，可下载仓库，把 `math1-kb` 文件夹放到所在项目的 `.agents/skills/` 目录。用 `$math1-kb` 调用。
+在 Codex 里执行一次：
 
-例子：`$math1-kb 按考场步骤讲解我给的这道积分比较题。`
-
-## 用演示题试查
-
-```bash
-python math1-kb/scripts/query.py --kb examples/demo.md question M1-Q1
-python math1-kb/scripts/query.py --kb examples/demo.md find 积分 比较
-python math1-kb/scripts/query.py --kb examples/demo.md anchor checked-m1-q1
+```text
+$skill-installer install https://github.com/mochou985-source/math/tree/main/math1-kb
 ```
 
-有授权使用的个人题库时，改用自己的 Markdown 路径即可。格式见 [检索指南](math1-kb/references/retrieval.md)。无需网络或第三方 Python 库。仓库不包含私人题库、历年卷扫描件或付费教材，也不会自动下载它们。
+已装轻量旧版时，把旧 Skill 更新为此目录即可。调用示例：`$math1-kb 查 2026 年数一第 22 题，按考场步骤讲解。`
 
-## 结构
+也可以用 Python 直接查：
 
-- [SKILL.md](math1-kb/SKILL.md)：短入口，负责识别任务和选择资料。
-- [references/](math1-kb/references/)：按任务读取检索、讲题和批改规则。
-- [scripts/query.py](math1-kb/scripts/query.py)：只读检索、分页和提图。
-- [examples/demo.md](examples/demo.md)：不依赖私有题库的可运行示例。
+```sh
+python math1-kb/bundle.py question T-2026-Q22
+python math1-kb/bundle.py find 傅里叶
+```
 
-参考 [OpenAI Skill Creator](https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md) 和 [Microsoft Skills 的组织说明](https://github.com/microsoft/skills/blob/main/.github/docs/skills.md)，将入口、按需参考和可执行脚本分开。
+## MCP
+
+同一份 Skill 也带[本机 MCP 接入方式](math1-kb/MCP.md)，支持搜考点、按题号查题和题解、按锚点续读、取内嵌图。MCP 不是 Skill 安装的必选项。
+
+内置公开版保留题面、解析、图示及原始缺损标记。九份语料压缩包由工具自动读取。旧的 Markdown 发布附件仍可用，但新版 Skill 不依赖它。
